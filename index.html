@@ -1,1 +1,1072 @@
-# -moxia
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171A'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%2318A06B' font-family='sans-serif'%3E%E5%A2%A8%3C/text%3E%3C/svg%3E">
+<meta name="description" content="墨匣 AI · 文案工坊：输入产品、写给谁、核心卖点，30 秒生成小红书、公众号、短视频口播、电商详情文案。免费可用，专业版解锁 8 个模板。">
+<meta property="og:title" content="墨匣 AI · 文案工坊">
+<meta property="og:description" content="30 秒出一篇能发的文案，8 个模板 × 5 种语气。">
+<meta name="theme-color" content="#15171A">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>墨匣 AI · 手机版</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#15171a; --sub:#6b7079; --mute:#a2a6ad; --line:#e9e4dc; --line2:#f2eee7;
+  --bg:#f5f3ef; --card:#fff; --accent:#0e7c66; --accent2:#14a284; --soft:#e6f2ee;
+  --gold:#b8892b; --gold-soft:#f8f0dd;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans SC',-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:15px;line-height:1.6;
+}
+button{font-family:inherit;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit;color:var(--ink);-webkit-appearance:none}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(78px + env(safe-area-inset-bottom));position:relative}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:calc(12px + env(safe-area-inset-top)) 18px 12px;
+  background:rgba(245,243,239,.9);backdrop-filter:blur(14px) saturate(1.3);
+}
+.brand{font-family:'Noto Serif SC',serif;font-weight:900;font-size:17px;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.brand i{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal}
+.quota{margin-left:auto;font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.quota.warn{background:#fff7e6;border-color:#fde68a;color:#b45309}
+
+/* 视图 */
+.view{display:none;padding:4px 18px 26px}
+.view.on{display:block}
+.h1{font-family:'Noto Serif SC',serif;font-size:25px;font-weight:900;line-height:1.35;margin:4px 0 8px}
+.h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:13px;color:var(--sub);line-height:1.75;margin-bottom:18px}
+.sect{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:700;margin:22px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.sect small{font-family:'Noto Sans SC';font-size:11.5px;color:var(--mute);font-weight:400}
+
+/* 模板横滑 */
+.tpl-row{display:flex;gap:9px;overflow-x:auto;padding:2px 0 10px;scroll-snap-type:x proximity}
+.tpl-row::-webkit-scrollbar{display:none}
+.tpl-chip{
+  flex:0 0 auto;width:94px;padding:12px 11px;border-radius:16px;background:#fff;
+  border:1px solid var(--line);text-align:left;font-size:12.5px;line-height:1.35;color:var(--sub);
+  transition:.18s;scroll-snap-align:start;
+}
+.tpl-chip .i{font-size:17px;display:block;margin-bottom:7px}
+.tpl-chip.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-1px)}
+.tpl-chip .pro{display:inline-block;margin-top:6px;font-size:9px;color:var(--gold);background:var(--gold-soft);padding:1px 5px;border-radius:4px}
+.tpl-chip.on .pro{color:#e8c877;background:rgba(255,255,255,.14)}
+
+/* 表单 */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.lab{font-size:12px;color:var(--sub);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.inp{width:100%;border:1px solid var(--line);background:#fbfaf7;border-radius:14px;padding:13px 14px;font-size:16px;outline:none;transition:.16s}
+.inp:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(14,124,102,.1)}
+textarea.inp{min-height:84px;resize:none;line-height:1.65;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;color:var(--sub)}
+.chip.on{background:var(--soft);border-color:rgba(14,124,102,.35);color:var(--accent);font-weight:500}
+.btn-gen{
+  width:100%;padding:16px;border-radius:16px;margin-top:8px;color:#fff;font-size:16px;font-weight:700;letter-spacing:.02em;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 26px -14px rgba(14,124,102,.95);transition:.16s;
+}
+.btn-gen:active{transform:scale(.985)}
+.btn-gen.loading{opacity:.7;pointer-events:none}
+.hint{text-align:center;font-size:11.5px;color:var(--mute);margin-top:10px}
+.hint b{color:var(--accent)}
+
+/* 固定操作条 */
+.cta{
+  position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));
+  max-width:520px;margin:0 auto;z-index:45;padding:14px 18px 8px;
+  background:linear-gradient(180deg,rgba(245,243,239,0) 0%,#f5f3ef 26%,#f5f3ef 100%);
+}
+.cta .btn-gen{margin-top:0}
+.cta .hint{margin-top:8px}
+#v-create{padding-bottom:150px}
+
+/* 通用按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;font-size:14px;font-weight:500;padding:13px 16px;transition:.16s;width:100%}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:active{opacity:.85}
+.btn-line{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.small{font-size:12px;padding:8px 12px;width:auto;border-radius:10px}
+
+/* 我的 */
+.member{
+  position:relative;overflow:hidden;border-radius:22px;padding:20px;color:#fff;margin-bottom:14px;
+  background:linear-gradient(135deg,#161a19 0%,#20332e 55%,#0e7c66 130%);
+}
+.member::after{content:'';position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.06)}
+.member .p{font-size:11.5px;opacity:.72;letter-spacing:.1em}
+.member .n{font-family:'Noto Serif SC',serif;font-size:22px;font-weight:900;margin:6px 0 14px}
+.member .row{display:flex;gap:24px;font-size:12px;opacity:.85}
+.member .row b{display:block;font-size:17px;font-family:'Noto Serif SC',serif;margin-top:2px}
+.member .up{margin-top:16px;background:rgba(255,255,255,.14);border-radius:12px;padding:11px;text-align:center;font-size:13px;font-weight:500}
+
+.cell{display:flex;align-items:center;gap:12px;padding:15px 4px;border-bottom:1px solid var(--line2);font-size:14px}
+.cell:last-child{border-bottom:none}
+.cell .i{width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.cell .v{margin-left:auto;color:var(--mute);font-size:12.5px}
+.cell .arw{color:#cdd1d6;font-size:13px}
+
+/* 套餐 */
+.cycle{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px}
+.cycle button{flex:1;padding:9px;border-radius:999px;font-size:13px;color:var(--sub)}
+.cycle button.on{background:var(--ink);color:#fff}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px;position:relative}
+.plan.hot{border-color:rgba(14,124,102,.4);box-shadow:0 14px 34px -26px rgba(14,124,102,.9)}
+.plan .flag{position:absolute;top:-9px;right:16px;font-size:10px;background:var(--accent);color:#fff;padding:3px 9px;border-radius:999px}
+.plan h3{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:700}
+.plan .d{font-size:11.5px;color:var(--mute);margin-top:4px}
+.plan .pr{display:flex;align-items:flex-end;gap:3px;margin:12px 0}
+.plan .pr .c{font-size:13px;color:var(--sub);padding-bottom:4px}
+.plan .pr .n{font-family:'Noto Serif SC',serif;font-size:32px;font-weight:900;line-height:1}
+.plan .pr .u{font-size:12px;color:var(--mute);padding-bottom:4px}
+.plan ul{list-style:none;margin:10px 0 14px;display:flex;flex-direction:column;gap:7px}
+.plan li{font-size:12.5px;color:var(--sub);display:flex;gap:8px}
+.plan li::before{content:'✓';color:var(--accent);font-size:11px;margin-top:2px}
+
+/* 列表 */
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:10px}
+.item .t{font-size:13.5px;font-weight:500;display:flex;align-items:center;gap:8px}
+.item .k{font-size:10px;color:var(--accent);background:var(--soft);padding:2px 6px;border-radius:4px;font-weight:400}
+.item .x{font-size:12px;color:var(--mute);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+.item .m{font-size:10.5px;color:#c3c7cc;margin-top:8px;display:flex;justify-content:space-between}
+.lock{opacity:.55}
+
+/* 空状态 */
+.empty{text-align:center;padding:44px 20px;color:var(--mute)}
+.empty .ic{font-size:26px;opacity:.5;margin-bottom:12px}
+.empty p{font-size:12.5px;line-height:1.8}
+
+/* 弹层 */
+.sheet{
+  position:fixed;inset:0;z-index:60;background:var(--bg);max-width:520px;margin:0 auto;
+  transform:translateY(100%);transition:transform .34s cubic-bezier(.25,.8,.3,1);display:flex;flex-direction:column;
+}
+.sheet.on{transform:none}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;background:#fff;border-bottom:1px solid var(--line)}
+.sheet-head .t{font-family:'Noto Serif SC',serif;font-size:15px;font-weight:700}
+.sheet-head .s{font-size:11px;color:var(--mute);background:var(--line2);padding:2px 7px;border-radius:5px}
+.sheet-head .x{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--line2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--sub)}
+.sheet-body{flex:1;overflow-y:auto;padding:20px 18px;white-space:pre-wrap;font-size:15px;line-height:2}
+.sheet-foot{padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;gap:10px}
+.sheet-foot .btn{flex:1;padding:14px}
+
+/* 生成中 */
+.think{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--mute);font-size:13px}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:.3;animation:bl .9s infinite}
+.dots i:nth-child(2){animation-delay:.15s}
+.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+
+/* 后台 */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat .k{font-size:11px;color:var(--mute)}
+.stat .v{font-family:'Noto Serif SC',serif;font-size:22px;font-weight:900;margin-top:4px}
+.stat .d{font-size:10px;color:#c3c7cc;margin-top:4px}
+.codebox{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;letter-spacing:.06em;background:#fbfaf7;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:6px;word-break:break-all}
+
+/* 支付 */
+.paybox{text-align:center;padding:8px 0}
+.paybox .amt{font-family:'Noto Serif SC',serif;font-size:38px;font-weight:900;margin:10px 0 4px}
+.paybox .sub{font-size:12px;color:var(--mute)}
+.methods{display:flex;gap:10px;margin:22px 0 10px}
+.methods button{flex:1;padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:6px}
+.methods button.on{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:500}
+.tip{font-size:11px;color:var(--mute);line-height:1.8;margin-top:12px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:rgba(21,23,26,.94);color:#fff;font-size:13px;padding:11px 20px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;max-width:80vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 底部导航 */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;max-width:520px;margin:0 auto;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tab{flex:1;padding:9px 0 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#a2a6ad}
+.tab .ic{font-size:18px;line-height:1}
+.tab.on{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="brand"><i>墨</i>墨匣 AI</div>
+    <div class="quota" id="quota">剩余 3 次</div>
+  </div>
+
+  <!-- ============ 创作 ============ -->
+  <section class="view on" id="v-create">
+    <h1 class="h1">今天想写<em>点什么</em></h1>
+    <p class="lead">选一个模板，填三行字，30 秒出稿。</p>
+
+    <div class="tpl-row" id="tplRow"></div>
+
+    <div class="card">
+      <div class="lab"><span>产品 / 主题</span><span>必填</span></div>
+      <input class="inp" id="f-product" placeholder="例：便携榨汁杯" maxlength="40">
+
+      <div class="lab" style="margin-top:14px"><span>写给谁</span><span>选填</span></div>
+      <input class="inp" id="f-audience" placeholder="例：通勤上班族" maxlength="30">
+
+      <div class="lab" style="margin-top:14px"><span>核心卖点</span><span>顿号分隔，最多 4 条</span></div>
+      <textarea class="inp" id="f-points" placeholder="例：30 秒出汁、可整杯带走、洗起来不费劲"></textarea>
+    </div>
+
+    <div class="lab">文案语气</div>
+    <div class="chips" id="toneRow"></div>
+
+    <div class="cta">
+      <button class="btn-gen" id="genBtn">生成文案</button>
+      <p class="hint" id="hint">免费版每天 3 次</p>
+    </div>
+  </section>
+
+  <!-- ============ 模板库 ============ -->
+  <section class="view" id="v-tpl">
+    <h1 class="h1">模板库</h1>
+    <p class="lead">每个模板按真实投放场景拆过结构，不是套壳改写。</p>
+    <div id="libList"></div>
+  </section>
+
+  <!-- ============ 我的 ============ -->
+  <section class="view" id="v-me">
+    <div class="member">
+      <div class="p" id="mPlan">免费版</div>
+      <div class="n" id="mTitle">当前额度 3 次 / 天</div>
+      <div class="row">
+        <div>剩余次数<b id="mLeft">3</b></div>
+        <div>到期时间<b id="mExpire">永久</b></div>
+      </div>
+      <div class="up" id="mUpgrade">升级专业版，解锁全部模板</div>
+    </div>
+
+    <div class="card" style="padding:6px 14px">
+      <div class="cell" id="cellCode"><span class="i">🎟</span><span>邀请码兑换</span><span class="v" id="codeCount">—</span><span class="arw">›</span></div>
+      <div class="cell" id="cellHistory"><span class="i">🗂</span><span>历史记录</span><span class="v" id="hisCount">—</span><span class="arw">›</span></div>
+      <div class="cell" id="cellAdmin"><span class="i">⚙</span><span>管理后台</span><span class="arw">›</span></div>
+    </div>
+
+    <div class="sect">开通会员<small>随时可取消</small></div>
+    <div class="cycle">
+      <button data-cycle="month" class="on">月付</button>
+      <button data-cycle="year">年付 · 省 37%</button>
+    </div>
+
+    <div class="plan hot">
+      <span class="flag">最受欢迎</span>
+      <h3>专业版</h3>
+      <div class="d">个人创作者与小微商家</div>
+      <div class="pr"><span class="c">¥</span><span class="n" id="proN">39</span><span class="u" id="proU">/ 月</span></div>
+      <ul><li>每月 1000 次生成</li><li>全部 8 个模板</li><li>去除生成标识</li></ul>
+      <button class="btn btn-dark" data-buy="pro">立即开通</button>
+    </div>
+
+    <div class="plan">
+      <h3>团队版</h3>
+      <div class="d">5 个席位 · 不限生成次数</div>
+      <div class="pr"><span class="c">¥</span><span class="n" id="teamN">199</span><span class="u" id="teamU">/ 月</span></div>
+      <ul><li>5 个席位共享额度</li><li>团队模板库与品牌词</li><li>专属客服与开票</li></ul>
+      <button class="btn btn-line" data-buy="team">联系我们</button>
+    </div>
+
+    <p class="tip" style="text-align:center">本页为手机演示版 · 数据存于本机浏览器<br>正式版需连接服务端（见上线版代码）</p>
+  </section>
+
+  <!-- ============ 管理后台 ============ -->
+  <section class="view" id="v-admin">
+    <h1 class="h1">管理后台</h1>
+    <p class="lead">订单、邀请码与经营数据。</p>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="card">
+      <div class="lab"><span>生成邀请码</span><span>线下收款后发</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="chip on" data-cplan="pro" style="flex:1">专业版</button>
+        <button class="chip" data-cplan="team" style="flex:1">团队版</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="chip on" data-cdays="30" style="flex:1">30 天</button>
+        <button class="chip" data-cdays="365" style="flex:1">365 天</button>
+        <button class="chip on" data-cnum="3" style="flex:1">3 个</button>
+      </div>
+      <button class="btn btn-accent" id="makeCode" style="margin-top:12px">生成并复制</button>
+    </div>
+
+    <div class="sect">订单<small id="orderCount"></small></div>
+    <div id="orderList"></div>
+
+    <div class="sect">邀请码<small id="codeTotal"></small></div>
+    <div id="codeList"></div>
+
+    <button class="btn btn-line" id="backTool" style="margin-top:16px">返回工具</button>
+  </section>
+
+  <!-- ============ 底部导航 ============ -->
+  <nav class="tabbar">
+    <button class="tab on" data-view="create"><span class="ic">✎</span><span>创作</span></button>
+    <button class="tab" data-view="tpl"><span class="ic">▦</span><span>模板</span></button>
+    <button class="tab" data-view="me"><span class="ic">◎</span><span>我的</span></button>
+  </nav>
+</div>
+
+<!-- 结果 -->
+<div class="sheet" id="resultSheet">
+  <div class="sheet-head">
+    <span class="t">文案初稿</span><span class="s" id="rTpl">小红书种草</span>
+    <button class="x" data-close="resultSheet">✕</button>
+  </div>
+  <div class="sheet-body" id="rBody"></div>
+  <div class="sheet-foot">
+    <button class="btn btn-line" id="againBtn">换一换</button>
+    <button class="btn btn-dark" id="copyBtn">复制全文</button>
+  </div>
+</div>
+
+<!-- 支付 -->
+<div class="sheet" id="paySheet">
+  <div class="sheet-head">
+    <span class="t" id="payTitle">专业版 · 月付</span>
+    <button class="x" data-close="paySheet">✕</button>
+  </div>
+  <div class="sheet-body" style="white-space:normal">
+    <div class="paybox">
+      <div class="sub">订单号 <span id="payOrder">—</span></div>
+      <div class="amt" id="payAmt">¥39</div>
+      <div class="sub" id="payDesc">每月 1000 次 · 全部模板</div>
+      <div class="methods">
+        <button class="on" data-pm="wx">微信支付</button>
+        <button data-pm="ali">支付宝</button>
+      </div>
+      <p class="tip">演示环境为模拟支付，不产生真实扣款。<br>正式版接入服务端支付后，扫码即自动开通。</p>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <button class="btn btn-accent" id="payConfirm">确认支付</button>
+  </div>
+</div>
+
+<!-- 邀请码 -->
+<div class="sheet" id="codeSheet">
+  <div class="sheet-head"><span class="t">邀请码兑换</span><button class="x" data-close="codeSheet">✕</button></div>
+  <div class="sheet-body" style="white-space:normal">
+    <p style="font-size:13px;color:var(--sub);line-height:1.8;margin-bottom:16px">输入客服发给你的邀请码，立即开通对应套餐。</p>
+    <input class="inp" id="codeInput" placeholder="MX-XXXX-XXXX" maxlength="14" style="text-align:center;letter-spacing:.14em;font-family:ui-monospace,Menlo,monospace">
+  </div>
+  <div class="sheet-foot"><button class="btn btn-accent" id="codeConfirm">立即开通</button></div>
+</div>
+
+<!-- 历史 -->
+<div class="sheet" id="hisSheet">
+  <div class="sheet-head"><span class="t">历史记录</span><span class="s" id="hisNum">0 条</span><button class="x" data-close="hisSheet">✕</button></div>
+  <div class="sheet-body" style="white-space:normal;padding:16px" id="hisBody"></div>
+</div>
+
+<!-- 后台验证 -->
+<div class="sheet" id="adminGate">
+  <div class="sheet-head"><span class="t">管理员验证</span><button class="x" data-close="adminGate">✕</button></div>
+  <div class="sheet-body" style="white-space:normal">
+    <p style="font-size:13px;color:var(--sub);line-height:1.8;margin-bottom:16px">输入后台密码后进入，密码仅自己保管。</p>
+    <input class="inp" id="pwdInput" type="password" placeholder="后台密码">
+  </div>
+  <div class="sheet-foot"><button class="btn btn-dark" id="pwdConfirm">进入后台</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 模板与语气 ================= */
+const TEMPLATES = [
+  { id:'xhs',   icon:'📕', name:'小红书种草', free:true,  desc:'标题备选 + 正文 + 话题标签，按笔记节奏排版' },
+  { id:'gzh',   icon:'📰', name:'公众号标题', free:true,  desc:'10 条标题公式：悬念、数字、反常识、对比' },
+  { id:'short', icon:'🎬', name:'短视频口播', free:true,  desc:'30 秒脚本，带时间轴、钩子和镜头提示' },
+  { id:'ecom',  icon:'🛍', name:'电商详情卖点', free:true, desc:'主副标题 + 五点卖点 + 参数位 + 售后承诺' },
+  { id:'moments', icon:'💬', name:'朋友圈成交', free:false, desc:'生活流、客户见证、限时三条不同口径' },
+  { id:'live',  icon:'🔴', name:'直播话术',    free:false, desc:'憋单、讲品、逼单、答疑、过款五段全套' },
+  { id:'dm',    icon:'✉️', name:'私域成交长文', free:false, desc:'痛点—方案—证据—风险逆转—行动五步' },
+  { id:'brand', icon:'✦',  name:'品牌命名口号', free:false, desc:'10 条 slogan + 3 个命名方向 + 品牌主张' }
+];
+
+const TONES = {
+  '真诚种草': {
+    lead:['说实话，我一开始是有点怀疑的。','这个东西在我购物车里躺了很久，上个月才下单。','用了三周，今天才敢来写这篇。'],
+    cta:['需要的评论区扣 1，我把链接放那儿。','想看的留言，我私信发你。'],
+    emoji:['✨','🌿','🫧']
+  },
+  '专业理性': {
+    lead:['先说结论：','不谈感受，只谈差异。','按三个维度拆开看。'],
+    cta:['需要对比清单的可以留言。','参数整理好了，评论区自取。'],
+    emoji:['▪','·','—']
+  },
+  '幽默调侃': {
+    lead:['先声明，我不是来安利的，我是来认错的。','买之前我以为自己很聪明。','这东西让我损失了一个月的奶茶钱。'],
+    cta:['手慢的别怪我，评论区见。','想要链接的举个手，别不好意思。'],
+    emoji:['😂','🙃','🫠']
+  },
+  '高级冷淡': {
+    lead:['不多说，直接讲差异。','它不便宜，但省事。','三周体验，记录如下。'],
+    cta:['需要的话，自己找。','链接在主页。'],
+    emoji:['·','','■']
+  },
+  '热情叫卖': {
+    lead:['家人们，这个真的可以冲！','讲真，我很少这么激动。','今天必须给你们安排上！'],
+    cta:['想要的赶紧扣 1，库存真的不多！','左下角，手慢无！'],
+    emoji:['🔥','💥','🎯']
+  }
+};
+
+/* ================= 生成引擎 ================= */
+const FILLERS = [
+  '把原来要手动做两三步的活儿一次做完',
+  '细节比同价位做得扎实，边角没有糊弄',
+  '上手成本低，不用翻说明书',
+  '发货和售后不拖泥带水',
+  '用了两周没出现掉链子的情况'
+];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+const GEN = {
+  xhs(d){
+    const t = TONES[d.tone], e = pick(t.emoji);
+    return [
+      '【标题备选】',
+      '1. ' + d.product + '用了 30 天，说点大实话',
+      '2. 别再乱买' + d.product + '了，先看完这篇',
+      '3. ' + d.audience + '闭眼入的' + d.product + '，我复购了第二次',
+      '',
+      '【正文】',
+      pick(t.lead) + ' 但' + d.product + '确实是少数我用完还愿意再买的东西。',
+      '',
+      '先说我踩过的坑：市面上同类要么' + '看着一样、细节缩水' + '，要么' + '宣传很猛、用两次就吃灰' + '。所以这次我盯得很细。',
+      '',
+      e + ' 我真正在意的三点：',
+      '① ' + d.points[0],
+      '② ' + d.points[1],
+      '③ ' + d.points[2],
+      '',
+      '真实体验：第一次用大概花了三分钟上手，之后就顺手了。最舒服的是不用专门腾时间，' + '碎片时间就能搞定' + '——这点对' + d.audience + '太重要了。',
+      '',
+      '适合：' + d.audience + '，尤其是想省事又不愿意将就的人。',
+      '不适合：预算极低、只求“能用就行”的，别浪费钱。',
+      '',
+      '💰 价格我放在评论区置顶，别再被代购加价了。',
+      pick(t.cta),
+      '',
+      '#好物分享 #' + d.product.replace(/\s/g,'') + ' #' + d.audience.replace(/\s/g,'') + ' #真实测评 #买前必看'
+    ].join('\n');
+  },
+
+  gzh(d){
+    const p = d.product;
+    return [
+      '【10 条标题 · 按打开率排序】',
+      '1. 「' + p + '」为什么在' + d.audience + '里突然火了？',
+      '2. 我把 ' + p + ' 拆开看了 3 天，发现 3 个反常识的细节',
+      '3. 关于' + p + '，90% 的人第一步就做错了',
+      '4. 花了三个月试错，我最后只留下这一款' + p,
+      '5. 别急着买' + p + '，先回答这 3 个问题',
+      '6. ' + d.audience + '的' + p + '清单：从入门到不踩坑',
+      '7. 我们对比了 6 款' + p + '，只有 1 款留了下来',
+      '8. ' + d.points[0] + '：' + p + '最容易被忽略的价值',
+      '9. 一年后再看' + p + '，我改了 3 个判断',
+      '10. 如果只能推荐一款' + p + '，我选它，理由有 4 条',
+      '',
+      '【摘要（用于分享卡片）】',
+      p + '不稀奇，稀奇的是它把' + d.points[0] + '这件事做到了不用想。这篇不吹参数，只讲' + d.audience + '真正会遇到的三个场景。',
+      '',
+      '【开头 120 字 · 可直接用】',
+      '如果你也遇到过这种情况——' + '东西买回来，说明书翻了两页就放下了' + '——那你大概能理解我为什么对' + p + '起初没什么期待。直到第三次使用，我才意识到它解决的问题比宣传的更靠前。',
+      '',
+      '【小标题结构建议】',
+      '一、问题不在产品，在流程',
+      '二、' + d.points[0] + '，决定了它能不能被长期用下去',
+      '三、' + d.points[1] + '，是我愿意复购的真正原因',
+      '四、什么人不该买'
+    ].join('\n');
+  },
+
+  short(d){
+    const t = TONES[d.tone];
+    return [
+      '【30 秒口播脚本 · ' + d.tone + '】',
+      '',
+      '0–3 秒｜钩子（正面近景，语速快）',
+      '“别买' + d.product + '，除非你听完这三句。”',
+      '',
+      '3–8 秒｜戳痛点（切中景，配字幕）',
+      '“' + d.audience + '最常见的麻烦是：' + '花了钱，还是得自己动手' + '。' + d.product + '就是冲这个来的。”',
+      '',
+      '8–20 秒｜讲卖点（产品特写，一件一拍）',
+      '“第一，' + d.points[0] + '；',
+      '第二，' + d.points[1] + '；',
+      '第三，' + d.points[2] + '。”',
+      '',
+      '20–26 秒｜建立信任（真人出镜，语气放缓）',
+      pick(t.lead) + ' 我自己用了半个月，' + '每天都会碰它一次' + '，这才敢说这话。”',
+      '',
+      '26–30 秒｜行动指令（手指向下方）',
+      '“' + pick(t.cta) + '”',
+      '',
+      '【拍摄提示】',
+      '· 前 3 秒不要出现 logo，先给结果画面',
+      '· 每讲一个卖点切一次机位，节奏压到 2 秒以内',
+      '· 全程字幕，重点词加黄底',
+      '· 结尾画面留 1 秒空镜，方便二次剪辑'
+    ].join('\n');
+  },
+
+  ecom(d){
+    return [
+      '【主标题】',
+      d.product + '｜' + d.points[0],
+      '',
+      '【副标题】',
+      '为' + d.audience + '重做的一版，少一道步骤，多一分确定。',
+      '',
+      '【五点卖点】',
+      '① ' + d.points[0] + '　—— 直接省掉你每天重复的那一步',
+      '② ' + d.points[1] + '　—— 长期用下来，差别都在这',
+      '③ ' + d.points[2] + '　—— 不用学，拿到就会',
+      '④ 细节处理：接缝、边角、开合手感逐台检查',
+      '⑤ 包装即收纳，送礼不用再买盒子',
+      '',
+      '【参数位（按实际填写）】',
+      '· 材质：______　· 规格：______　· 重量：______',
+      '· 颜色：______　· 适配：______　· 产地：______',
+      '',
+      '【适用场景】',
+      '通勤路上 / 办公室工位 / 出差行李 / 居家日常',
+      '',
+      '【服务承诺】',
+      '48 小时内发货 · 7 天无理由 · 一年质保 · 破损包赔',
+      '',
+      '【详情页顺序建议】',
+      '主图（结果先行）→ 痛点场景 → 三点卖点 → 参数 → 对比图 → 售后 → 用户评价'
+    ].join('\n');
+  },
+
+  moments(d){
+    const p = d.product;
+    return [
+      '【版本 A · 生活流（适合日常发，不像广告）】',
+      '早上出门前顺手拿了' + p + '，' + '本来没抱期待' + '。结果' + d.points[0] + '，一整天心情都不错。',
+      '有些东西不贵，但它确实让日子顺了一点。',
+      '',
+      '【版本 B · 客户见证（适合成交前发）】',
+      '昨天有个' + d.audience + '问我：' + p + '到底值不值？',
+      '我说你先别问值不值，你先想一件事——' + '你现在每天花在这上面的时间，值多少钱' + '。',
+      '他今天回我：' + d.points[1] + '，早买早省事。',
+      '',
+      '【版本 C · 限时（适合活动当天）】',
+      '说个事：' + p + '这批次只到了 40 件，价格是今年最低的一次。',
+      d.points[2] + '，' + '昨天已经走了 17 件' + '。',
+      '要的私我一句「要」，我按顺序留。',
+      '',
+      '【发布节奏建议】',
+      '周一 A → 周三 B → 周五 C，同一周不要连发两条同版本。'
+    ].join('\n');
+  },
+
+  live(d){
+    const p = d.product;
+    return [
+      '【一、憋单（30 秒）】',
+      '“先别拍，价格我一会儿改。现在拍的都是原价，我不坑自家人。”',
+      '“今天只放 40 单，' + '不是我不想多放，是真的没货' + '。”',
+      '',
+      '【二、讲品（90 秒 · 三段式）】',
+      '“第一，' + d.points[0] + '——你回去试一次就知道差别。”',
+      '“第二，' + d.points[1] + '——这个我对比过同价位，真没有。”',
+      '“第三，' + d.points[2] + '——不用学，拿到手就会。”',
+      '“适合谁？' + d.audience + '。不适合谁？只想买最便宜的那批，别拍，我售后也累。”',
+      '',
+      '【三、逼单（20 秒）】',
+      '“还有 12 单。改价了改价了，' + '现在拍的是这个价' + '，拍完恢复。”',
+      '“刚才拍下的三位，我记一下 ID，等下给你们加赠。”',
+      '',
+      '【四、答疑（循环使用）】',
+      'Q 会不会坏？→ 一年质保，坏了寄回来换，运费我出。',
+      'Q 和别家差在哪？→ 差在' + d.points[1] + '，其它都差不多。',
+      'Q 什么时候发？→ 48 小时内，急单备注我催仓库。',
+      '',
+      '【五、过款（15 秒）】',
+      '“这款就到这，下一款更狠。没拍到的扣个「1」，我看看要不要加一场。”',
+      '',
+      '【控场提示】',
+      '· 每 3 分钟报一次库存数字，制造真实稀缺',
+      '· 讲品时手上必须有动作，不要干说',
+      '· 逼单前先给一个“不买也合理”的理由，转化反而更高'
+    ].join('\n');
+  },
+
+  dm(d){
+    const p = d.product;
+    return [
+      '【标题】',
+      '写给还在犹豫' + p + '的你：三个判断，帮你少花一次冤枉钱',
+      '',
+      '【一、共鸣】',
+      '你可能已经看过七八个推荐了，还是没下单。不是你挑剔，是' + '大多数推荐只讲好，不讲边界' + '。这篇我讲边界。',
+      '',
+      '【二、说清问题】',
+      d.audience + '最常见的三个卡点：',
+      '1）不知道' + d.points[0] + '到底能省多少时间；',
+      '2）怕买回来用两次就闲置；',
+      '3）怕售后麻烦，出问题没人管。',
+      '',
+      '【三、给出方案】',
+      p + '针对的就是这三件事：' + d.points[0] + '；' + d.points[1] + '；' + d.points[2] + '。',
+      '说人话：它不让你变强，只是把每天重复的那几步替你做完。',
+      '',
+      '【四、证据】',
+      '· 已服务 ______ 位' + d.audience,
+      '· 复购率 ______%，退货率 ______%',
+      '· 真实反馈：「______」（可放截图）',
+      '',
+      '【五、风险逆转】',
+      '7 天无理由，用了不喜欢直接退；一年质保，坏了换新；运费我承担。也就是说，你最多损失一次拆快递的时间。',
+      '',
+      '【六、行动】',
+      '回复「' + p.slice(0, 4) + '」两个字，我把今天的价格和库存发你。今天只剩 ______ 件。'
+    ].join('\n');
+  },
+
+  brand(d){
+    const p = d.product;
+    return [
+      '【10 条 slogan】',
+      '1. ' + p + '，把麻烦留在门外。',
+      '2. 少一步，快一天。',
+      '3. 不是更努力，是更省力。',
+      '4. ' + d.points[0] + '，本该是默认设置。',
+      '5. 为' + d.audience + '省下的时间，才是真的便宜。',
+      '6. 慢一点选，快很多年。',
+      '7. 你不用记住它，它会替你记住。',
+      '8. 好用这件事，不该需要说明书。',
+      '9. 把日常做得体面一点。',
+      '10. ' + p + '，日常的解法。',
+      '',
+      '【3 个命名方向】',
+      '· 动作型：取“省 / 顺 / 一键”这类动词，直觉强，适合投放',
+      '· 材质型：取手感与工艺词，偏高端，适合礼赠场景',
+      '· 场景型：直接绑定使用时刻（晨间 / 通勤 / 出差），好记好传播',
+      '',
+      '【品牌主张（一句话）】',
+      '把重复的部分交给我们，把注意力还给你自己。',
+      '',
+      '【调性提醒】',
+      '对外统一：不用“极致”“颠覆”“天花板”；多用具体数字与场景；少形容词，多动词。'
+    ].join('\n');
+  }
+};
+
+/* ================= 状态 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const KEY = 'moxia_mobile_v1';
+const todayStr = () => new Date().toISOString().slice(0, 10);
+const monthStr = () => new Date().toISOString().slice(0, 7);
+
+const state = Object.assign({
+  plan: 'free', cycle: 'month', expire: 0,
+  used: 0, day: todayStr(),
+  history: [], codes: [], orders: [], events: []
+}, JSON.parse(localStorage.getItem(KEY) || '{}'));
+
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const PRICE = { 'pro-month':39, 'pro-year':299, 'team-month':199, 'team-year':1699 };
+const PLAN_NAME = { pro:'专业版', team:'团队版' };
+
+let cur = { tpl:'xhs', tplName:'小红书种草', tone:'真诚种草', text:'', product:'' };
+let payTarget = null;
+
+/* 额度 */
+function limitOf(){
+  if (state.plan === 'team') return Infinity;
+  if (state.plan === 'pro') return 1000;
+  return 3;
+}
+function periodOf(){ return state.plan === 'free' ? todayStr() : monthStr(); }
+function refreshQuota(){
+  if (state.plan !== 'free' && state.expire && state.expire < Date.now()) {
+    state.plan = 'free'; state.expire = 0; state.used = 0; save();
+  }
+  const mark = state.plan + '|' + periodOf();
+  if (state._mark !== mark) { state._mark = mark; state.used = 0; save(); }
+}
+function left(){ refreshQuota(); const l = limitOf(); return l === Infinity ? Infinity : Math.max(0, l - state.used); }
+
+/* ================= 渲染 ================= */
+function renderTplRow(){
+  $('#tplRow').innerHTML = TEMPLATES.map(t => {
+    const locked = !t.free && state.plan === 'free';
+    return '<button class="tpl-chip' + (cur.tpl === t.id ? ' on' : '') + '" data-tpl="' + t.id + '">' +
+      '<span class="i">' + t.icon + '</span>' + t.name + (locked ? '<span class="pro">PRO</span>' : '') + '</button>';
+  }).join('');
+  $$('#tplRow .tpl-chip').forEach(b => b.onclick = () => selectTpl(b.dataset.tpl));
+}
+function selectTpl(id){
+  const t = TEMPLATES.find(x => x.id === id);
+  if (!t) return;
+  if (!t.free && state.plan === 'free') {
+    toast('「' + t.name + '」是专业版模板');
+    switchView('me');
+    return;
+  }
+  cur.tpl = t.id; cur.tplName = t.name;
+  renderTplRow();
+}
+
+function renderTones(){
+  $('#toneRow').innerHTML = Object.keys(TONES).map(k =>
+    '<button class="chip' + (cur.tone === k ? ' on' : '') + '" data-tone="' + k + '">' + k + '</button>'
+  ).join('');
+  $$('#toneRow .chip').forEach(b => b.onclick = () => {
+    cur.tone = b.dataset.tone;
+    $$('#toneRow .chip').forEach(x => x.classList.toggle('on', x === b));
+  });
+}
+
+function renderQuota(){
+  const l = left();
+  const txt = state.plan === 'team' ? '团队版 · 不限次'
+    : (l > 0 ? (state.plan === 'free' ? '今日剩余 ' + l + ' 次' : '本月剩余 ' + l + ' 次') : '额度已用完');
+  $('#quota').textContent = txt;
+  $('#quota').classList.toggle('warn', l !== Infinity && l <= 1);
+  $('#hint').innerHTML = l === Infinity ? '团队版 · 不限生成次数'
+    : '免费版每天 3 次，当前剩余 <b>' + l + '</b> 次';
+
+  $('#mPlan').textContent = state.plan === 'free' ? 'FREE · 免费版' : (state.plan === 'pro' ? 'PRO · 专业版' : 'TEAM · 团队版');
+  $('#mTitle').textContent = state.plan === 'free' ? '当前额度 3 次 / 天'
+    : (state.plan === 'pro' ? '每月 1000 次生成' : '不限生成次数');
+  $('#mLeft').textContent = l === Infinity ? '∞' : l;
+  $('#mExpire').textContent = state.expire ? new Date(state.expire).toLocaleDateString('zh-CN') : '永久';
+  $('#mUpgrade').textContent = state.plan === 'free' ? '升级专业版，解锁全部模板' : '续费 / 升级团队版';
+  const un = state.codes.filter(c => c.status === 'unused').length;
+  $('#codeCount').textContent = un ? un + ' 个可用' : '输入兑换码';
+  $('#hisCount').textContent = isVip() ? state.history.length + ' 条' : '需专业版';
+}
+
+function isVip(){ return state.plan !== 'free'; }
+
+function renderLib(){
+  $('#libList').innerHTML = TEMPLATES.map(t => {
+    const locked = !t.free && state.plan === 'free';
+    return '<div class="item' + (locked ? ' lock' : '') + '" data-lib="' + t.id + '">' +
+      '<div class="t"><span>' + t.icon + '</span>' + t.name +
+      '<span class="k">' + (locked ? 'PRO' : 'FREE') + '</span></div>' +
+      '<div class="x">' + t.desc + '</div></div>';
+  }).join('');
+  $$('[data-lib]').forEach(el => el.onclick = () => {
+    const t = TEMPLATES.find(x => x.id === el.dataset.lib);
+    if (!t.free && state.plan === 'free') { toast('升级专业版解锁'); return; }
+    cur.tpl = t.id; cur.tplName = t.name;
+    switchView('create');
+    renderTplRow();
+    toast('已选择「' + t.name + '」');
+  });
+}
+
+function renderCycle(){
+  $$('.cycle button').forEach(b => b.classList.toggle('on', b.dataset.cycle === state.cycle));
+  const y = state.cycle === 'year';
+  $('#proN').textContent = y ? '299' : '39';
+  $('#proU').textContent = y ? '/ 年' : '/ 月';
+  $('#teamN').textContent = y ? '1699' : '199';
+  $('#teamU').textContent = y ? '/ 年' : '/ 月';
+}
+
+function renderAll(){ renderTplRow(); renderTones(); renderQuota(); renderLib(); renderCycle(); }
+
+/* ================= 视图切换 ================= */
+function switchView(name){
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+  $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.view === name || (name === 'admin' && t.dataset.view === 'me')));
+  if (name === 'admin') renderAdmin();
+  window.scrollTo({ top:0, behavior:'instant' });
+}
+$$('.tab').forEach(t => t.onclick = () => switchView(t.dataset.view));
+
+function openSheet(id){ $('#' + id).classList.add('on'); document.body.style.overflow = 'hidden'; }
+function closeSheet(id){
+  $('#' + id).classList.remove('on');
+  if (!document.querySelector('.sheet.on')) document.body.style.overflow = '';
+}
+$$('[data-close]').forEach(b => b.onclick = () => closeSheet(b.dataset.close));
+
+/* ================= 生成 ================= */
+function readInputs(){
+  const product = ($('#f-product').value || '').trim() || '这款产品';
+  const audience = ($('#f-audience').value || '').trim() || '第一次尝试的人';
+  let pts = ($('#f-points').value || '').split(/[、,，;；\n\/]+/).map(s => s.trim()).filter(Boolean).slice(0, 4);
+  let i = 0;
+  while (pts.length < 3) pts.push(FILLERS[(i++) % FILLERS.length]);
+  return { product, audience, points: pts, tone: cur.tone };
+}
+
+let generating = false;
+function doGenerate(){
+  if (generating) return;
+  if (left() <= 0) {
+    toast('今天的额度用完了');
+    switchView('me');
+    return;
+  }
+  const product = ($('#f-product').value || '').trim();
+  if (!product) { toast('先填一个产品名'); $('#f-product').focus(); return; }
+
+  generating = true;
+  const btn = $('#genBtn');
+  btn.classList.add('loading'); btn.textContent = '正在生成…';
+  $('#rBody').innerHTML = '<div class="think"><div class="dots"><i></i><i></i><i></i></div><span>正在拆解卖点…</span></div>';
+  $('#rTpl').textContent = cur.tplName;
+  openSheet('resultSheet');
+
+  const steps = ['正在拆解卖点…', '匹配「' + cur.tone + '」语气…', '套用结构模板…', '排版成稿…'];
+  let si = 0;
+  const timer = setInterval(() => {
+    si++;
+    const el = $('#rBody .think span');
+    if (el && si < steps.length) el.textContent = steps[si];
+  }, 400);
+
+  setTimeout(() => {
+    clearInterval(timer);
+    const d = readInputs();
+    let text = GEN[cur.tpl](d);
+    if (!isVip()) text += '\n\n—— 本文案由「墨匣 AI 手机版」生成，升级专业版可去除标识。';
+
+    state.used += 1;
+    state.events.push({ t: Date.now(), tpl: cur.tplName });
+    if (isVip()) {
+      state.history.unshift({
+        id: 'h' + Date.now(), tpl: cur.tpl, tplName: cur.tplName,
+        product: d.product, text: text,
+        time: new Date().toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' })
+      });
+      state.history = state.history.slice(0, 50);
+    }
+    save();
+
+    cur.text = text; cur.product = d.product;
+    $('#rBody').innerHTML = esc(text).replace(/—— 本文案由[\s\S]*$/, m => '<span style="color:#b6b2aa;font-size:12px">' + m + '</span>');
+    btn.classList.remove('loading'); btn.textContent = '生成文案';
+    generating = false;
+    renderQuota();
+    toast('生成完成');
+  }, 1500);
+}
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]));
+
+$('#genBtn').onclick = doGenerate;
+$('#againBtn').onclick = () => { if (left() <= 0) { closeSheet('resultSheet'); toast('额度用完了'); switchView('me'); return; } doGenerate(); };
+$('#copyBtn').onclick = async () => {
+  if (!cur.text) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(cur.text);
+    else {
+      const ta = document.createElement('textarea');
+      ta.value = cur.text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    }
+    toast('已复制，去粘贴吧');
+  } catch (e) { toast('复制失败，长按选中文字'); }
+};
+
+/* ================= 支付 ================= */
+$$('[data-buy]').forEach(b => b.onclick = () => {
+  const plan = b.dataset.buy;
+  if (plan === 'team') { toast('团队版请联系客服开通（演示）'); return; }
+  buyPlan(plan);
+});
+function buyPlan(plan){
+  const sku = plan + '-' + state.cycle;
+  const amount = PRICE[sku] || 39;
+  payTarget = { plan, cycle: state.cycle, amount, sku };
+  $('#payTitle').textContent = PLAN_NAME[plan] + ' · ' + (state.cycle === 'year' ? '年付' : '月付');
+  $('#payAmt').textContent = '¥' + amount;
+  $('#payOrder').textContent = 'MO' + String(Date.now()).slice(-9);
+  $('#payDesc').textContent = plan === 'pro' ? '每月 1000 次 · 全部模板' : '5 席位 · 不限次数';
+  openSheet('paySheet');
+}
+$$('[data-pm]').forEach(b => b.onclick = () => {
+  $$('[data-pm]').forEach(x => x.classList.toggle('on', x === b));
+});
+
+$('#payConfirm').onclick = function(){
+  if (!payTarget) return;
+  const btn = this;
+  btn.textContent = '支付确认中…'; btn.style.opacity = .7;
+  setTimeout(() => {
+    activate(payTarget.plan, payTarget.cycle, payTarget.amount, '在线支付');
+    btn.textContent = '确认支付'; btn.style.opacity = 1;
+  }, 1300);
+};
+
+function activate(plan, cycle, amount, source){
+  state.plan = plan;
+  state.expire = Date.now() + (cycle === 'year' ? 365 : 30) * 864e5;
+  state.used = 0;
+  state.orders.unshift({
+    id: 'MO' + String(Date.now()).slice(-9), plan, cycle, amount,
+    source: source || '在线支付',
+    time: Date.now()
+  });
+  save();
+  closeSheet('paySheet'); closeSheet('codeSheet');
+  renderAll();
+  toast(PLAN_NAME[plan] + '已开通');
+}
+
+/* ================= 邀请码 ================= */
+$('#cellCode').onclick = () => {
+  openSheet('codeSheet');
+  setTimeout(() => $('#codeInput').focus(), 300);
+};
+$('#codeConfirm').onclick = () => {
+  const v = ($('#codeInput').value || '').trim().toUpperCase().replace(/\s/g, '');
+  if (!v) return toast('请输入邀请码');
+  const c = state.codes.find(x => x.code === v);
+  if (!c) return toast('邀请码不存在');
+  if (c.status !== 'unused') return toast('该码已使用或已作废');
+  c.status = 'used'; c.usedAt = Date.now();
+  $('#codeInput').value = '';
+  activate(c.plan, c.days >= 300 ? 'year' : 'month', c.amount || 0, '邀请码 ' + c.code);
+  toast('已开通 ' + PLAN_NAME[c.plan]);
+};
+
+/* ================= 历史 ================= */
+$('#cellHistory').onclick = () => {
+  if (!isVip()) { toast('历史记录为专业版权益'); switchView('me'); return; }
+  $('#hisNum').textContent = state.history.length + ' 条';
+  $('#hisBody').innerHTML = state.history.length ? state.history.map(h =>
+    '<div class="item" data-h="' + h.id + '"><div class="t"><span class="k">' + h.tplName + '</span>' + esc(h.product) + '</div>' +
+    '<div class="x">' + esc(h.text.slice(0, 90)) + '</div>' +
+    '<div class="m"><span>' + h.time + '</span><span>点击查看 ›</span></div></div>'
+  ).join('') : '<div class="empty"><div class="ic">🗂</div><p>还没有稿件</p></div>';
+  $$('[data-h]').forEach(el => el.onclick = () => {
+    const h = state.history.find(x => x.id === el.dataset.h);
+    if (!h) return;
+    cur.text = h.text; cur.tplName = h.tplName; cur.tpl = h.tpl;
+    $('#rTpl').textContent = h.tplName;
+    $('#rBody').innerHTML = esc(h.text);
+    closeSheet('hisSheet'); openSheet('resultSheet');
+  });
+  openSheet('hisSheet');
+};
+
+/* ================= 后台 ================= */
+$('#cellAdmin').onclick = () => { openSheet('adminGate'); setTimeout(() => $('#pwdInput').focus(), 300); };
+$('#pwdConfirm').onclick = () => {
+  if ($('#pwdInput').value.trim() !== 'fu2027') { toast('密码不对'); $('#pwdInput').value = ''; return; }
+  $('#pwdInput').value = '';
+  closeSheet('adminGate');
+  switchView('admin');
+  renderAdmin();
+};
+$('#backTool').onclick = () => { switchView('create'); renderAll(); };
+
+let cPlan = 'pro', cDays = 30, cNum = 3;
+$$('[data-cplan]').forEach(b => b.onclick = () => {
+  cPlan = b.dataset.cplan;
+  $$('[data-cplan]').forEach(x => x.classList.toggle('on', x === b));
+});
+$$('[data-cdays]').forEach(b => b.onclick = () => {
+  cDays = Number(b.dataset.cdays);
+  $$('[data-cdays]').forEach(x => x.classList.toggle('on', x === b));
+});
+$$('[data-cnum]').forEach(b => b.onclick = () => {
+  cNum = Number(b.dataset.cnum);
+  $$('[data-cnum]').forEach(x => x.classList.toggle('on', x === b));
+});
+
+function newCode(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let s = '';
+  for (let i = 0; i < 8; i++) { if (i === 4) s += '-'; s += chars[Math.floor(Math.random() * chars.length)]; }
+  return 'MX-' + s;
+}
+$('#makeCode').onclick = () => {
+  const list = [];
+  for (let i = 0; i < cNum; i++) {
+    const c = { code: newCode(), plan: cPlan, days: cDays, amount: cPlan === 'pro' ? (cDays >= 300 ? 299 : 39) : (cDays >= 300 ? 1699 : 199), status: 'unused', created: Date.now() };
+    state.codes.unshift(c); list.push(c.code);
+  }
+  save(); renderAdmin();
+  const text = list.join('\n');
+  try {
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text);
+    else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+    toast('已生成 ' + list.length + ' 个并复制');
+  } catch (e) { toast('已生成 ' + list.length + ' 个'); }
+};
+
+function renderAdmin(){
+  const paid = state.orders.filter(o => o.source !== '邀请码');
+  const revenue = state.orders.reduce((s, o) => s + (o.amount || 0), 0);
+  const cards = [
+    ['累计生成', state.events.length, '次'],
+    ['已开通', state.orders.length, '笔'],
+    ['累计收入', '¥' + revenue, ''],
+    ['有效邀请码', state.codes.filter(c => c.status === 'unused').length, '个']
+  ];
+  $('#statGrid').innerHTML = cards.map(c =>
+    '<div class="stat"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="d">' + c[2] + '</div></div>'
+  ).join('');
+
+  $('#orderCount').textContent = state.orders.length + ' 笔';
+  $('#orderList').innerHTML = state.orders.length ? state.orders.slice(0, 20).map(o =>
+    '<div class="item"><div class="t">' + PLAN_NAME[o.plan] + ' · ' + (o.cycle === 'year' ? '年付' : '月付') +
+    '<span class="k">¥' + o.amount + '</span></div>' +
+    '<div class="x" style="-webkit-line-clamp:1">' + o.source + ' · ' + o.id + '</div>' +
+    '<div class="m"><span>' + new Date(o.time).toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }) + '</span><span>已支付</span></div></div>'
+  ).join('') : '<div class="empty"><div class="ic">📄</div><p>还没有订单</p></div>';
+
+  $('#codeTotal').textContent = state.codes.length + ' 个';
+  $('#codeList').innerHTML = state.codes.length ? state.codes.slice(0, 30).map(c =>
+    '<div class="item"><div class="t">' + c.code + '<span class="k">' + (c.status === 'unused' ? '未使用' : '已使用') + '</span></div>' +
+    '<div class="x" style="-webkit-line-clamp:1">' + PLAN_NAME[c.plan] + ' · ' + c.days + ' 天 · ¥' + c.amount + '</div></div>'
+  ).join('') : '<div class="empty"><div class="ic">🎟</div><p>还没有邀请码</p></div>';
+}
+
+/* ================= toast ================= */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2000);
+}
+
+/* ================= 启动 ================= */
+refreshQuota();
+renderAll();
+$('#hint').addEventListener('click', () => switchView('me'));
+$('#mUpgrade').onclick = () => {
+  switchView('me');
+  setTimeout(() => document.querySelector('.cycle').scrollIntoView({ behavior:'smooth', block:'center' }), 80);
+};
+
+/* 事件流水截断，避免长期占用存储 */
+if (state.events.length > 500) { state.events = state.events.slice(-500); save(); }
+</script>
+</body>
+</html>
